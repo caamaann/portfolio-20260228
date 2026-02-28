@@ -49,6 +49,18 @@ export function Projects() {
     legal: t.projects.filters.legal,
   };
 
+  const handleShow = () => {
+    setShowAll(!showAll);
+    if (showAll) {
+      setTimeout(() => {
+        const el = document.querySelector("#projects");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 201);
+    }
+  };
+
   return (
     <section id="projects" className="section-padding relative">
       <div className="container-custom">
@@ -199,7 +211,7 @@ export function Projects() {
             transition={{ delay: 0.3 }}
           >
             <motion.button
-              onClick={() => setShowAll(!showAll)}
+              onClick={handleShow}
               className="group flex items-center gap-2 px-6 py-3 rounded-xl glass glass-hover text-sm font-semibold text-(--accent)"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}

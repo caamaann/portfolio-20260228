@@ -34,6 +34,21 @@ export interface Certification {
 
 export const experiences: Experience[] = [
   {
+    company: "PT Bina Rancang Wasisa",
+    location: "Yogyakarta, Indonesia",
+    role: "Frontend Developer",
+    startDate: "Sep 2022",
+    endDate: "Present",
+    bullets: [
+      "Developed multiple web applications using React.js and Next.js including Ramayana, Setir Kanan, KontakAcc, and Asset Audit.",
+      "Built enterprise tools: WhatsApp Omnichannel, TMS Website, Acc One, CCRP, and SSA.",
+    ],
+    bulletsId: [
+      "Mengembangkan beberapa aplikasi web menggunakan React.js dan Next.js termasuk Ramayana, Setir Kanan, KontakAcc, dan Asset Audit.",
+      "Membangun tools enterprise: WhatsApp Omnichannel, TMS Website, Acc One, CCRP, dan SSA.",
+    ],
+  },
+  {
     company: "PT Super Bank Indonesia",
     location: "Jakarta, Indonesia",
     role: "Fullstack Engineer",
@@ -116,21 +131,6 @@ export const experiences: Experience[] = [
       "Mengembangkan aplikasi web skala besar menggunakan Next.js untuk klien enterprise termasuk Prudential, XL, Plaza Indonesia, dan WeTheFest.",
       "Membangun platform E-Commerce menggunakan React.js + Shopify untuk Feal Skincare, Union Bakery, dan Monstore.",
       "Mengirimkan 15+ proyek di sektor e-commerce, enterprise, event, dan kesehatan.",
-    ],
-  },
-  {
-    company: "PT Bina Rancang Wasisa",
-    location: "Yogyakarta, Indonesia",
-    role: "Frontend Developer",
-    startDate: "Sep 2022",
-    endDate: "Present",
-    bullets: [
-      "Developed multiple web applications using React.js and Next.js including Ramayana, Setir Kanan, KontakAcc, and Asset Audit.",
-      "Built enterprise tools: WhatsApp Omnichannel, TMS Website, Acc One, CCRP, and SSA.",
-    ],
-    bulletsId: [
-      "Mengembangkan beberapa aplikasi web menggunakan React.js dan Next.js termasuk Ramayana, Setir Kanan, KontakAcc, dan Asset Audit.",
-      "Membangun tools enterprise: WhatsApp Omnichannel, TMS Website, Acc One, CCRP, dan SSA.",
     ],
   },
   {

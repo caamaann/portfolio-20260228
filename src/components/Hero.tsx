@@ -94,6 +94,7 @@ export function Hero() {
         >
           <span className="text-(--text-primary)">Muhammad </span>
           <span className="gradient-text">{t.hero.name}</span>
+          <span className="text-(--text-primary)"> Al Hafizh</span>
         </motion.h1>
 
         {/* Role */}
