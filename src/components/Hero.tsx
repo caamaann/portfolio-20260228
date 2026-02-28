@@ -121,7 +121,7 @@ export function Hero() {
           variants={itemVariants}
         >
           <motion.button
-            className="px-8 py-3.5 rounded-xl text-white font-semibold text-base flex items-center gap-2 shadow-(--shadow-glow) bg-(--gradient-accent)"
+            className="px-8 py-3.5 rounded-xl text-white font-semibold text-base flex items-center gap-2 shadow-(--shadow-glow) bg-(image:--gradient-accent)"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() =>

@@ -5,7 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects, type ProjectCategory } from "@/lib/data";
-import { ExternalLink, Lock } from "lucide-react";
+import {
+  ExternalLink,
+  Lock,
+  AlertCircle,
+  RefreshCw,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import { skillIcons, skillColors } from "@/components/Skills";
 
 type FilterKey = "all" | ProjectCategory;
 
@@ -21,11 +29,16 @@ const filterKeys: FilterKey[] = [
 export function Projects() {
   const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
+  const [showAll, setShowAll] = useState(false);
 
   const filteredProjects =
     activeFilter === "all"
       ? projects
       : projects.filter((p) => p.category === activeFilter);
+
+  const displayedProjects = showAll
+    ? filteredProjects
+    : filteredProjects.slice(0, 6);
 
   const filterLabels: Record<FilterKey, string> = {
     all: t.projects.filters.all,
@@ -63,7 +76,7 @@ export function Projects() {
             >
               {activeFilter === key && (
                 <motion.div
-                  className="absolute inset-0 rounded-xl bg-(--gradient-accent)"
+                  className="absolute inset-0 rounded-xl bg-(image:--gradient-accent)"
                   layoutId="activeFilter"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
@@ -79,7 +92,7 @@ export function Projects() {
           layout
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {displayedProjects.map((project) => (
               <motion.div
                 key={project.name}
                 layout
@@ -99,9 +112,29 @@ export function Projects() {
                 >
                   {/* Header */}
                   <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-base font-bold text-(--text-primary)">
-                      {project.name}
-                    </h3>
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-base font-bold text-(--text-primary) flex items-center gap-2">
+                        {project.name}
+                        {project.status === "revamped" && (
+                          <span
+                            className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-orange-500/10 text-orange-500 border border-orange-500/20"
+                            title="UI has been revamped by client"
+                          >
+                            <RefreshCw size={10} />
+                            Revamped
+                          </span>
+                        )}
+                        {project.status === "offline" && (
+                          <span
+                            className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/10 text-red-500 border border-red-500/20"
+                            title="Project is currently offline or taken down"
+                          >
+                            <AlertCircle size={10} />
+                            Offline
+                          </span>
+                        )}
+                      </h3>
+                    </div>
                     {project.url ? (
                       <a
                         href={project.url}
@@ -127,22 +160,70 @@ export function Projects() {
                     {project.client}
                   </p>
 
-                  {/* Tech Tags */}
+                  {/* Tech Tags - As Icons */}
                   <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-lg text-xs font-medium bg-(--accent-glow) text-(--accent)"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                    {project.tech.map((tech) => {
+                      const Icon = skillIcons[tech];
+                      const color = skillColors[tech];
+
+                      return (
+                        <div
+                          key={tech}
+                          className="p-1.5 flex items-center justify-center rounded-lg bg-(--bg-card-hover) border border-(--border) transition-colors duration-200"
+                          title={tech}
+                          style={{ color: color || "var(--text-secondary)" }}
+                        >
+                          {Icon ? (
+                            <Icon size={16} />
+                          ) : (
+                            <span className="text-xs font-medium px-1">
+                              {tech}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </motion.div>
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* View More Button */}
+        {filteredProjects.length > 6 && (
+          <motion.div
+            className="flex justify-center mt-12"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+          >
+            <motion.button
+              onClick={() => setShowAll(!showAll)}
+              className="group flex items-center gap-2 px-6 py-3 rounded-xl glass glass-hover text-sm font-semibold text-(--accent)"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {showAll ? (
+                <>
+                  Show Less{" "}
+                  <ChevronUp
+                    size={16}
+                    className="group-hover:-translate-y-1 transition-transform"
+                  />
+                </>
+              ) : (
+                <>
+                  View More{" "}
+                  <ChevronDown
+                    size={16}
+                    className="group-hover:translate-y-1 transition-transform"
+                  />
+                </>
+              )}
+            </motion.button>
+          </motion.div>
+        )}
       </div>
     </section>
   );

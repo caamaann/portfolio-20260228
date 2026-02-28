@@ -21,6 +21,7 @@ import {
   SiMysql,
   SiGit,
   SiGo,
+  SiShopify,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import {
@@ -31,7 +32,7 @@ import {
   FlaskConical,
 } from "lucide-react";
 
-const skillIcons: Record<
+export const skillIcons: Record<
   string,
   IconType | React.ComponentType<{ size?: number }>
 > = {
@@ -49,6 +50,7 @@ const skillIcons: Record<
   PHP: SiPhp,
   Go: SiGo,
   MySQL: SiMysql,
+  Shopify: SiShopify,
   Agile: RefreshCw,
   Scrum: ClipboardList,
   OOP: Blocks,
@@ -57,7 +59,7 @@ const skillIcons: Record<
   "Unit Testing": FlaskConical,
 };
 
-const skillColors: Record<string, string> = {
+export const skillColors: Record<string, string> = {
   "React.js": "#61DAFB",
   "Next.js": "var(--text-primary)",
   Remix: "var(--text-primary)",
@@ -72,6 +74,7 @@ const skillColors: Record<string, string> = {
   PHP: "#777BB4",
   Go: "#00ADD8",
   MySQL: "#4479A1",
+  Shopify: "#95BF47",
   Git: "#F05032",
 };
 

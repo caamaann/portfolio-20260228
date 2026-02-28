@@ -25,6 +25,7 @@
   --accent: #6c63ff;
   --accent-hover: #7c73ff;
   --accent-glow: rgba(108, 99, 255, 0.25);
+  --accent-glow-light: rgba(90, 82, 224, 0.18);
   --gradient-accent: linear-gradient(135deg, #6c63ff, #a855f7);
   --gradient-bg: linear-gradient(180deg, #0a0a0f 0%, #0e0e16 100%);
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
@@ -34,23 +35,29 @@
 /* ===== LIGHT THEME ===== */
 [data-theme="light"] {
   color-scheme: light;
-  --bg-primary: #f8f9fc;
-  --bg-secondary: #f0f1f5;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f0f0f8;
-  --bg-navbar: rgba(248, 249, 252, 0.85);
-  --text-primary: #1a1a2e;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --border: #e5e7eb;
-  --border-hover: #d1d5db;
-  --accent: #5a52e0;
-  --accent-hover: #4f46e5;
-  --accent-glow: rgba(90, 82, 224, 0.18);
-  --gradient-accent: linear-gradient(135deg, #5a52e0, #8b5cf6);
-  --gradient-bg: linear-gradient(180deg, #f8f9fc 0%, #f0f1f5 100%);
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
-  --shadow-glow: 0 0 30px rgba(90, 82, 224, 0.08);
+  --bg-primary: #f8fafc; /* Slate 50 */
+  --bg-secondary: #f1f5f9; /* Slate 100 */
+  --bg-card: rgba(255, 255, 255, 0.7); /* Translucent white for glass effect */
+  --bg-card-hover: rgba(255, 255, 255, 0.9);
+  --bg-navbar: rgba(248, 250, 252, 0.85);
+
+  --text-primary: #0f172a; /* Slate 900 */
+  --text-secondary: #475569; /* Slate 600 */
+  --text-muted: #94a3b8; /* Slate 400 */
+
+  --border: #e2e8f0; /* Slate 200 - subtle for cards */
+  --border-hover: #cbd5e1; /* Slate 300 */
+
+  --accent: #4f46e5; /* Indigo 600 */
+  --accent-hover: #4338ca; /* Indigo 700 */
+  --accent-glow: rgba(79, 70, 229, 0.15);
+  --accent-glow-light: rgba(79, 70, 229, 0.08);
+
+  --gradient-accent: linear-gradient(135deg, #4f46e5, #9333ea);
+  --gradient-bg: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-glow: 0 0 30px rgba(79, 70, 229, 0.12);
 }
 
 /* ===== BASE STYLES ===== */
@@ -61,10 +68,12 @@ html {
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-inter, 'Inter', system-ui, -apple-system, sans-serif);
+  font-family: var(--font-inter, "Inter", system-ui, -apple-system, sans-serif);
   line-height: 1.6;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* ===== SCROLLBAR ===== */
@@ -90,7 +99,12 @@ body {
 
 /* ===== DOT GRID BACKGROUND ===== */
 .dot-grid {
-  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  /* Use a slightly stronger contrast for the dots */
+  background-image: radial-gradient(
+    circle,
+    var(--text-muted) 1px,
+    transparent 1px
+  );
   background-size: 24px 24px;
 }
 
