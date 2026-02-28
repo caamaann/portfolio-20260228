@@ -113,15 +113,7 @@ export function Projects() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.3 }}
               >
-                <motion.div
-                  className="glass rounded-2xl p-6 h-full flex flex-col cursor-default group"
-                  whileHover={{
-                    borderColor: "var(--border-hover)",
-                    boxShadow: "var(--shadow-glow)",
-                    y: -4,
-                  }}
-                  transition={{ duration: 0.2 }}
-                >
+                <motion.div className="glass rounded-2xl p-6 h-full flex flex-col cursor-default group transition-all duration-200 hover:border-(--border-hover) hover:shadow-(--shadow-glow) hover:-translate-y-1">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex flex-col gap-1">

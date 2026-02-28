@@ -97,11 +97,7 @@ export function Skills() {
           {skillCategories.map((category, i) => (
             <ScrollReveal key={category.key} delay={i * 0.15}>
               <motion.div
-                className="glass rounded-2xl p-6 h-full"
-                whileHover={{
-                  borderColor: "var(--border-hover)",
-                  boxShadow: "var(--shadow-glow)",
-                }}
+                className="glass rounded-2xl p-6 h-full hover:border-(--border-hover) hover:shadow-(--shadow-glow) transition-all duration-200"
                 transition={{ duration: 0.2 }}
               >
                 <h3 className="text-lg font-bold mb-6 gradient-text">
@@ -116,15 +112,19 @@ export function Skills() {
                     return (
                       <motion.div
                         key={skill}
-                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium cursor-default bg-(--bg-card-hover) text-(--text-primary) border border-(--border)"
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium cursor-default bg-(--bg-card-hover) text-(--text-primary) border border-(--border) hover:border-(--hover-color) hover:shadow-(--hover-shadow) transition-all duration-200"
+                        style={
+                          {
+                            "--hover-color": color || "var(--accent)",
+                            "--hover-shadow": `0 0 15px ${
+                              color ? color + "30" : "var(--accent-glow)"
+                            }`,
+                          } as React.CSSProperties
+                        }
                         initial={{ opacity: 0, scale: 0.8 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        whileHover={{
-                          scale: 1.05,
-                          borderColor: color || "var(--accent)",
-                          boxShadow: `0 0 15px ${color ? color + "30" : "var(--accent-glow)"}`,
-                        }}
+                        whileHover={{ scale: 1.05 }}
                       >
                         {Icon && (
                           <span style={{ color: color || "var(--accent)" }}>

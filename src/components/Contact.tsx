@@ -52,12 +52,8 @@ export function Contact() {
                   <motion.a
                     key={item.label}
                     href={item.href}
-                    className="flex items-center justify-center gap-3 py-3 px-5 rounded-xl transition-all duration-200 mx-auto max-w-md text-(--text-primary) bg-(--bg-card-hover) border border-(--border)"
-                    whileHover={{
-                      scale: 1.02,
-                      borderColor: "var(--accent)",
-                      boxShadow: "0 0 15px var(--accent-glow)",
-                    }}
+                    className="flex items-center justify-center gap-3 py-3 px-5 rounded-xl transition-all duration-200 mx-auto max-w-md text-(--text-primary) bg-(--bg-card-hover) border border-(--border) hover:border-(--accent) hover:shadow-[0_0_15px_var(--accent-glow)]"
+                    whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
                     <item.icon size={18} className="text-(--accent)" />
@@ -84,12 +80,8 @@ export function Contact() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-(--text-primary) bg-(--bg-card-hover) border border-(--border)"
-                    whileHover={{
-                      scale: 1.05,
-                      borderColor: "var(--accent)",
-                      boxShadow: "0 0 15px var(--accent-glow)",
-                    }}
+                    className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-(--text-primary) bg-(--bg-card-hover) border border-(--border) hover:border-(--accent) hover:shadow-[0_0_15px_var(--accent-glow)]"
+                    whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
                     <item.icon size={18} />

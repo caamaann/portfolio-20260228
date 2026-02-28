@@ -18,13 +18,7 @@ export function Education() {
         <div className="max-w-4xl mx-auto space-y-12">
           {/* Education Card */}
           <ScrollReveal>
-            <motion.div
-              className="glass rounded-2xl p-8 cursor-default"
-              whileHover={{
-                borderColor: "var(--border-hover)",
-                boxShadow: "var(--shadow-glow)",
-              }}
-            >
+            <motion.div className="glass rounded-2xl p-8 cursor-default transition-all duration-200 hover:border-(--border-hover) hover:shadow-(--shadow-glow)">
               <div className="flex items-start gap-5">
                 <div className="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center bg-(--accent-glow) text-(--accent)">
                   <GraduationCap size={28} />
@@ -64,12 +58,7 @@ export function Education() {
               {certifications.map((cert, i) => (
                 <ScrollReveal key={cert.name} delay={i * 0.05}>
                   <motion.div
-                    className="glass rounded-xl p-4 flex items-center justify-between gap-3 cursor-default h-full"
-                    whileHover={{
-                      borderColor: "var(--border-hover)",
-                      boxShadow: "var(--shadow-glow)",
-                      y: -2,
-                    }}
+                    className="glass rounded-xl p-4 flex items-center justify-between gap-3 cursor-default h-full transition-all duration-200 hover:border-(--border-hover) hover:shadow-(--shadow-glow) hover:-translate-y-0.5"
                     transition={{ duration: 0.2 }}
                   >
                     <div className="min-w-0">

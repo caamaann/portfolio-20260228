@@ -50,15 +50,7 @@ export function Experience() {
                     isLeft ? "md:pr-0 md:mr-auto" : "md:pl-0 md:ml-auto"
                   }`}
                 >
-                  <motion.div
-                    className="glass rounded-2xl p-6 cursor-default border-l-4 border-l-(--accent) group hover:bg-(--bg-card-hover) transition-colors"
-                    whileHover={{
-                      borderColor: "var(--border-hover)",
-                      boxShadow: "var(--shadow-glow)",
-                      y: -2,
-                    }}
-                    transition={{ duration: 0.2 }}
-                  >
+                  <motion.div className="glass rounded-2xl p-6 cursor-default border-l-4 border-l-(--accent) group transition-all duration-200 hover:bg-(--bg-card-hover) hover:border-(--border-hover) hover:shadow-(--shadow-glow) hover:-translate-y-0.5">
                     {/* Date Badge */}
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-3 bg-(--accent-glow) text-(--accent) transition-colors group-hover:bg-(--accent-glow-light)">
                       {exp.startDate} — {endDate}
