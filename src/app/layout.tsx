@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { LenisProvider } from "@/providers/LenisProvider";
+import { CursorGlow } from "@/components/ui/CursorGlow";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,7 +45,10 @@ export default function RootLayout({
       <body className={`${inter.variable} antialiased`}>
         <ThemeProvider>
           <LanguageProvider>
-            <LenisProvider>{children}</LenisProvider>
+            <LenisProvider>
+              <CursorGlow />
+              {children}
+            </LenisProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>
