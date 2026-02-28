@@ -32,7 +32,7 @@ export function Hero() {
       {/* Animated Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
-          className="absolute rounded-full blur-3xl opacity-20 w-[500px] h-[500px] top-[10%] -right-[10%] bg-[var(--gradient-accent)]"
+          className="absolute rounded-full blur-3xl opacity-20 size-125 top-[10%] -right-[10%] bg-(--gradient-accent)"
           animate={{
             x: [0, 30, -20, 0],
             y: [0, -40, 20, 0],
@@ -41,7 +41,7 @@ export function Hero() {
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute rounded-full blur-3xl opacity-15 w-[400px] h-[400px] bottom-[15%] -left-[5%] bg-[var(--accent)]"
+          className="absolute rounded-full blur-3xl opacity-15 size-100 bottom-[15%] -left-[5%] bg-(--accent)"
           animate={{
             x: [0, -20, 30, 0],
             y: [0, 30, -20, 0],
@@ -55,7 +55,7 @@ export function Hero() {
           }}
         />
         <motion.div
-          className="absolute rounded-full blur-3xl opacity-10 w-[300px] h-[300px] top-[50%] left-[40%] bg-[#a855f7]"
+          className="absolute rounded-full blur-3xl opacity-10 size-75 top-[50%] left-[40%] bg-[#a855f7]"
           animate={{
             x: [0, 40, -30, 0],
             y: [0, -20, 40, 0],
@@ -81,7 +81,7 @@ export function Hero() {
       >
         {/* Greeting */}
         <motion.p
-          className="text-lg md:text-xl mb-4 font-medium text-[var(--accent)]"
+          className="text-lg md:text-xl mb-4 font-medium text-(--accent)"
           variants={itemVariants}
         >
           {t.hero.greeting}
@@ -92,7 +92,7 @@ export function Hero() {
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold mb-6 leading-tight"
           variants={itemVariants}
         >
-          <span className="text-[var(--text-primary)]">Muhammad </span>
+          <span className="text-(--text-primary)">Muhammad </span>
           <span className="gradient-text">{t.hero.name}</span>
         </motion.h1>
 
@@ -102,14 +102,14 @@ export function Hero() {
           variants={itemVariants}
         >
           <div className="w-2 h-2 rounded-full animate-pulse bg-[#22c55e]" />
-          <span className="text-sm md:text-base font-medium text-[var(--text-secondary)]">
+          <span className="text-sm md:text-base font-medium text-(--text-secondary)">
             {t.hero.role}
           </span>
         </motion.div>
 
         {/* Tagline */}
         <motion.p
-          className="text-base md:text-lg lg:text-xl max-w-2xl mx-auto mb-12 leading-relaxed text-[var(--text-secondary)]"
+          className="text-base md:text-lg lg:text-xl max-w-2xl mx-auto mb-12 leading-relaxed text-(--text-secondary)"
           variants={itemVariants}
         >
           {t.hero.tagline}
@@ -121,7 +121,7 @@ export function Hero() {
           variants={itemVariants}
         >
           <motion.button
-            className="px-8 py-3.5 rounded-xl text-white font-semibold text-base flex items-center gap-2 shadow-[var(--shadow-glow)] bg-[var(--gradient-accent)]"
+            className="px-8 py-3.5 rounded-xl text-white font-semibold text-base flex items-center gap-2 shadow-(--shadow-glow) bg-(--gradient-accent)"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() =>
@@ -134,7 +134,7 @@ export function Hero() {
             <ArrowDown size={18} />
           </motion.button>
           <motion.button
-            className="px-8 py-3.5 rounded-xl font-semibold text-base flex items-center gap-2 glass glass-hover text-[var(--text-primary)]"
+            className="px-8 py-3.5 rounded-xl font-semibold text-base flex items-center gap-2 glass glass-hover text-(--text-primary)"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() =>
@@ -155,11 +155,9 @@ export function Hero() {
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
       >
-        <div
-          className="w-6 h-10 rounded-full border-2 flex justify-center pt-2 border-[var(--border)]"
-        >
+        <div className="w-6 h-10 rounded-full border-2 flex justify-center pt-2 border-(--border)">
           <motion.div
-            className="w-1 h-2 rounded-full bg-[var(--accent)]"
+            className="w-1 h-2 rounded-full bg-(--accent)"
             animate={{ y: [0, 12, 0], opacity: [1, 0, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           />

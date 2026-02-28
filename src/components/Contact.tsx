@@ -41,10 +41,7 @@ export function Contact() {
     <section id="contact" className="section-padding relative">
       <div className="absolute inset-0 dot-grid opacity-20" />
       <div className="container-custom relative z-10">
-        <SectionHeading
-          title={t.contact.title}
-          subtitle={t.contact.subtitle}
-        />
+        <SectionHeading title={t.contact.title} subtitle={t.contact.subtitle} />
 
         <div className="max-w-2xl mx-auto">
           <ScrollReveal>
@@ -55,7 +52,7 @@ export function Contact() {
                   <motion.a
                     key={item.label}
                     href={item.href}
-                    className="flex items-center justify-center gap-3 py-3 px-5 rounded-xl transition-all duration-200 mx-auto max-w-md text-[var(--text-primary)] bg-[var(--bg-card-hover)] border border-[var(--border)]"
+                    className="flex items-center justify-center gap-3 py-3 px-5 rounded-xl transition-all duration-200 mx-auto max-w-md text-(--text-primary) bg-(--bg-card-hover) border border-(--border)"
                     whileHover={{
                       scale: 1.02,
                       borderColor: "var(--accent)",
@@ -63,10 +60,7 @@ export function Contact() {
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    <item.icon
-                      size={18}
-                      className="text-[var(--accent)]"
-                    />
+                    <item.icon size={18} className="text-(--accent)" />
                     <span className="text-sm md:text-base font-medium">
                       {item.label}
                     </span>
@@ -74,15 +68,13 @@ export function Contact() {
                 ))}
 
                 {/* Location */}
-                <div
-                  className="flex items-center justify-center gap-2 py-2 text-sm text-[var(--text-secondary)]"
-                >
-                  <MapPin size={16} className="text-[var(--accent)]" />
+                <div className="flex items-center justify-center gap-2 py-2 text-sm text-(--text-secondary)">
+                  <MapPin size={16} className="text-(--accent)" />
                   {t.contact.location}
                 </div>
               </div>
 
-              <div className="h-px w-20 mx-auto mb-8 bg-[var(--border)]" />
+              <div className="h-px w-20 mx-auto mb-8 bg-(--border)" />
 
               {/* Social Links */}
               <div className="flex items-center justify-center gap-4">
@@ -92,7 +84,7 @@ export function Contact() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-[var(--text-primary)] bg-[var(--bg-card-hover)] border border-[var(--border)]"
+                    className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-(--text-primary) bg-(--bg-card-hover) border border-(--border)"
                     whileHover={{
                       scale: 1.05,
                       borderColor: "var(--accent)",

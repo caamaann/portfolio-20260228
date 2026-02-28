@@ -22,7 +22,7 @@ export function About() {
 
         <div className="max-w-3xl mx-auto mb-16">
           <ScrollReveal>
-            <p className="text-base md:text-lg leading-relaxed text-center text-[var(--text-secondary)]">
+            <p className="text-base md:text-lg leading-relaxed text-center text-(--text-secondary)">
               {t.about.description}
             </p>
           </ScrollReveal>
@@ -37,11 +37,11 @@ export function About() {
                 whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-4 bg-[var(--accent-glow)] text-[var(--accent)]">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-4 bg-(--accent-glow) text-(--accent)">
                   <stat.icon size={24} />
                 </div>
                 <motion.div
-                  className="text-3xl md:text-4xl font-bold mb-2 text-[var(--text-primary)]"
+                  className="text-3xl md:text-4xl font-bold mb-2 text-(--text-primary)"
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
@@ -51,7 +51,7 @@ export function About() {
                     {stat.suffix}
                   </span>
                 </motion.div>
-                <p className="text-sm font-medium text-[var(--text-secondary)]">
+                <p className="text-sm font-medium text-(--text-secondary)">
                   {t.about.stats[stat.key]}
                 </p>
               </motion.div>

@@ -26,21 +26,24 @@ export function Education() {
               }}
             >
               <div className="flex items-start gap-5">
-                <div className="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center bg-[var(--accent-glow)] text-[var(--accent)]">
+                <div className="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center bg-(--accent-glow) text-(--accent)">
                   <GraduationCap size={28} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold mb-1 text-[var(--text-primary)]">
+                  <h3 className="text-xl font-bold mb-1 text-(--text-primary)">
                     Politeknik Negeri Bandung
                   </h3>
-                  <p className="text-base font-medium mb-2 text-[var(--accent)]">
+                  <p className="text-base font-medium mb-2 text-(--accent)">
                     {t.education.degree}
                   </p>
-                  <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
+                  <div className="flex flex-wrap items-center gap-3 text-sm text-(--text-secondary)">
                     <span>Aug 2017 — Oct 2021</span>
-                    <span className="w-1 h-1 rounded-full bg-[var(--text-muted)]" />
+                    <span className="w-1 h-1 rounded-full bg-(--text-muted)" />
                     <span>
-                      {t.education.gpa}: <strong className="text-[var(--text-primary)]">3.16 / 4.00</strong>
+                      {t.education.gpa}:{" "}
+                      <strong className="text-(--text-primary)">
+                        3.16 / 4.00
+                      </strong>
                     </span>
                   </div>
                 </div>
@@ -51,8 +54,8 @@ export function Education() {
           {/* Certifications */}
           <div>
             <ScrollReveal>
-              <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-[var(--text-primary)]">
-                <Award size={22} className="text-[var(--accent)]" />
+              <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-(--text-primary)">
+                <Award size={22} className="text-(--accent)" />
                 {t.education.certifications}
               </h3>
             </ScrollReveal>
@@ -71,12 +74,12 @@ export function Education() {
                   >
                     <div className="min-w-0">
                       <p
-                        className="text-sm font-medium truncate text-[var(--text-primary)]"
+                        className="text-sm font-medium truncate text-(--text-primary)"
                         title={cert.name}
                       >
                         {cert.name}
                       </p>
-                      <p className="text-xs mt-1 text-[var(--text-muted)]">
+                      <p className="text-xs mt-1 text-(--text-muted)">
                         {cert.issuer} · {cert.year}
                       </p>
                     </div>
@@ -85,7 +88,7 @@ export function Education() {
                         href={cert.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 p-2 rounded-lg transition-colors duration-200 text-[var(--accent)]"
+                        className="shrink-0 p-2 rounded-lg transition-colors duration-200 text-(--accent)"
                         title={t.education.viewCert}
                       >
                         <ExternalLink size={14} />

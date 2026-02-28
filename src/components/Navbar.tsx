@@ -6,7 +6,13 @@ import { useTheme } from "next-themes";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Moon, Sun, Menu, X, Globe } from "lucide-react";
 
-type NavKey = "about" | "experience" | "projects" | "skills" | "education" | "contact";
+type NavKey =
+  | "about"
+  | "experience"
+  | "projects"
+  | "skills"
+  | "education"
+  | "contact";
 
 const navLinks: { key: NavKey; href: string }[] = [
   { key: "about", href: "#about" },
@@ -34,7 +40,7 @@ export function Navbar() {
       setIsScrolled(window.scrollY > 50);
 
       const sections = navLinks.map((link) =>
-        document.querySelector(link.href)
+        document.querySelector(link.href),
       );
       const scrollPos = window.scrollY + 100;
 
@@ -78,7 +84,7 @@ export function Navbar() {
           {/* Logo */}
           <motion.a
             href="#"
-            className="text-xl font-bold relative z-10 text-[var(--text-primary)]"
+            className="text-xl font-bold relative z-10 text-(--text-primary)"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={(e) => {
@@ -106,7 +112,7 @@ export function Navbar() {
                 {t.nav[link.key]}
                 {activeSection === link.href && (
                   <motion.div
-                    className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-6 rounded-full bg-[var(--accent)]"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-6 rounded-full bg-(--accent)"
                     layoutId="activeSection"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
@@ -114,13 +120,15 @@ export function Navbar() {
               </button>
             ))}
 
-            <div className="w-px h-6 mx-2 bg-[var(--border)]" />
+            <div className="w-px h-6 mx-2 bg-(--border)" />
 
             {/* Language Toggle */}
             <button
               onClick={toggleLocale}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:scale-105 text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border)]"
-              title={locale === "en" ? "Switch to Indonesian" : "Switch to English"}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:scale-105 text-(--text-secondary) bg-(--bg-card) border border-(--border)"
+              title={
+                locale === "en" ? "Switch to Indonesian" : "Switch to English"
+              }
             >
               <Globe size={14} />
               {locale.toUpperCase()}
@@ -130,7 +138,7 @@ export function Navbar() {
             {mounted && (
               <motion.button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2.5 rounded-lg transition-all duration-200 text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border)]"
+                className="p-2.5 rounded-lg transition-all duration-200 text-(--text-secondary) bg-(--bg-card) border border-(--border)"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 title={theme === "dark" ? "Switch to Light" : "Switch to Dark"}
@@ -166,7 +174,7 @@ export function Navbar() {
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={toggleLocale}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border)]"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-(--text-secondary) bg-(--bg-card) border border-(--border)"
             >
               <Globe size={12} />
               {locale.toUpperCase()}
@@ -175,7 +183,7 @@ export function Navbar() {
             {mounted && (
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-lg text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border)]"
+                className="p-2 rounded-lg text-(--text-secondary) bg-(--bg-card) border border-(--border)"
               >
                 {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
               </button>
@@ -183,7 +191,7 @@ export function Navbar() {
 
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className="p-2 rounded-lg relative z-10 text-[var(--text-primary)]"
+              className="p-2 rounded-lg relative z-10 text-(--text-primary)"
             >
               {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -201,7 +209,7 @@ export function Navbar() {
             exit={{ opacity: 0 }}
           >
             <div
-              className="absolute inset-0 bg-[var(--bg-primary)] opacity-95"
+              className="absolute inset-0 bg-(--bg-primary) opacity-95"
               onClick={() => setIsMobileOpen(false)}
             />
             <motion.div

@@ -17,7 +17,7 @@ export function Experience() {
 
         <div className="relative max-w-4xl mx-auto">
           {/* Timeline Line */}
-          <div className="absolute left-4 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-[var(--border)]" />
+          <div className="absolute left-4 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-(--border)" />
 
           {/* Timeline Items */}
           {experiences.map((exp, i) => {
@@ -42,9 +42,7 @@ export function Experience() {
                 }}
               >
                 {/* Timeline Dot */}
-                <div
-                  className="absolute left-4 md:left-1/2 -translate-x-1/2 w-3 h-3 rounded-full mt-8 z-10 bg-[var(--accent)] shadow-[0_0_12px_var(--accent-glow)]"
-                />
+                <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-3 h-3 rounded-full mt-8 z-10 bg-(--accent) shadow-[0_0_12px_var(--accent-glow)]" />
 
                 {/* Content Card */}
                 <div
@@ -61,18 +59,18 @@ export function Experience() {
                     transition={{ duration: 0.2 }}
                   >
                     {/* Date Badge */}
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-3 bg-[var(--accent-glow)] text-[var(--accent)]">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-3 bg-(--accent-glow) text-(--accent)">
                       {exp.startDate} — {endDate}
                     </div>
 
                     {/* Company & Role */}
-                    <h3 className="text-lg font-bold mb-1 text-[var(--text-primary)]">
+                    <h3 className="text-lg font-bold mb-1 text-(--text-primary)">
                       {exp.company}
                     </h3>
-                    <p className="text-sm font-semibold mb-1 text-[var(--accent)]">
+                    <p className="text-sm font-semibold mb-1 text-(--accent)">
                       {exp.role}
                     </p>
-                    <p className="text-xs flex items-center gap-1 mb-4 text-[var(--text-muted)]">
+                    <p className="text-xs flex items-center gap-1 mb-4 text-(--text-muted)">
                       <MapPin size={12} />
                       {exp.location}
                     </p>
@@ -82,9 +80,9 @@ export function Experience() {
                       {bullets.map((bullet, j) => (
                         <li
                           key={j}
-                          className="text-sm flex items-start gap-2 text-[var(--text-secondary)]"
+                          className="text-sm flex items-start gap-2 text-(--text-secondary)"
                         >
-                          <span className="mt-2 w-1 h-1 rounded-full shrink-0 bg-[var(--accent)]" />
+                          <span className="mt-2 w-1 h-1 rounded-full shrink-0 bg-(--accent)" />
                           {bullet}
                         </li>
                       ))}

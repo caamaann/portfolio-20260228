@@ -21,7 +21,7 @@ export function SectionHeading({ title, subtitle }: SectionHeadingProps) {
       </motion.h2>
       {subtitle && (
         <motion.p
-          className="text-lg max-w-2xl mx-auto text-[var(--text-secondary)]"
+          className="text-lg max-w-2xl mx-auto text-(--text-secondary)"
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

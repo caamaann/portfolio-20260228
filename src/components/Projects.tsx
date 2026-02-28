@@ -52,8 +52,10 @@ export function Projects() {
               onClick={() => setActiveFilter(key)}
               className="relative px-5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-200"
               style={{
-                color: activeFilter === key ? "#ffffff" : "var(--text-secondary)",
-                background: activeFilter === key ? "transparent" : "var(--bg-card)",
+                color:
+                  activeFilter === key ? "#ffffff" : "var(--text-secondary)",
+                background:
+                  activeFilter === key ? "transparent" : "var(--bg-card)",
                 border: `1px solid ${activeFilter === key ? "transparent" : "var(--border)"}`,
               }}
               whileHover={{ scale: 1.02 }}
@@ -61,7 +63,7 @@ export function Projects() {
             >
               {activeFilter === key && (
                 <motion.div
-                  className="absolute inset-0 rounded-xl bg-[var(--gradient-accent)]"
+                  className="absolute inset-0 rounded-xl bg-(--gradient-accent)"
                   layoutId="activeFilter"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
@@ -97,7 +99,7 @@ export function Projects() {
                 >
                   {/* Header */}
                   <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-base font-bold text-[var(--text-primary)]">
+                    <h3 className="text-base font-bold text-(--text-primary)">
                       {project.name}
                     </h3>
                     {project.url ? (
@@ -105,14 +107,14 @@ export function Projects() {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-lg transition-all duration-200 shrink-0 opacity-60 group-hover:opacity-100 text-[var(--accent)]"
+                        className="p-1.5 rounded-lg transition-all duration-200 shrink-0 opacity-60 group-hover:opacity-100 text-(--accent)"
                         title={t.projects.visit}
                       >
                         <ExternalLink size={16} />
                       </a>
                     ) : project.isInternal ? (
                       <span
-                        className="p-1.5 shrink-0 opacity-40 text-[var(--text-muted)]"
+                        className="p-1.5 shrink-0 opacity-40 text-(--text-muted)"
                         title={t.projects.internal}
                       >
                         <Lock size={14} />
@@ -121,7 +123,7 @@ export function Projects() {
                   </div>
 
                   {/* Client */}
-                  <p className="text-sm mb-4 text-[var(--text-secondary)]">
+                  <p className="text-sm mb-4 text-(--text-secondary)">
                     {project.client}
                   </p>
 
@@ -130,7 +132,7 @@ export function Projects() {
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--accent-glow)] text-[var(--accent)]"
+                        className="px-2.5 py-1 rounded-lg text-xs font-medium bg-(--accent-glow) text-(--accent)"
                       >
                         {tech}
                       </span>

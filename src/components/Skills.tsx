@@ -31,7 +31,10 @@ import {
   FlaskConical,
 } from "lucide-react";
 
-const skillIcons: Record<string, IconType | React.ComponentType<{ size?: number }>> = {
+const skillIcons: Record<
+  string,
+  IconType | React.ComponentType<{ size?: number }>
+> = {
   "React.js": SiReact,
   "Next.js": SiNextdotjs,
   Remix: SiRemix,
@@ -110,7 +113,7 @@ export function Skills() {
                     return (
                       <motion.div
                         key={skill}
-                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium cursor-default bg-[var(--bg-card-hover)] text-[var(--text-primary)] border border-[var(--border)]"
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium cursor-default bg-(--bg-card-hover) text-(--text-primary) border border-(--border)"
                         initial={{ opacity: 0, scale: 0.8 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
