@@ -14,10 +14,23 @@ export const translations = {
       greeting: "Hi, I'm",
       name: "Salman",
       role: "Fullstack Engineer",
+      roles: [
+        "Fullstack Engineer",
+        "Frontend Specialist",
+        "React & Next.js Expert",
+        "Enterprise Web Developer",
+      ],
+      available: "Available for work",
       tagline:
         "Specializing in Frontend Web Development with extensive experience building scalable, enterprise-grade web applications.",
       cta_work: "View My Work",
       cta_contact: "Get In Touch",
+      trustedBy: "Trusted by teams at",
+      stats: {
+        years: "Years Exp.",
+        projects: "Projects",
+        clients: "Clients",
+      },
     },
     about: {
       title: "About Me",
@@ -84,10 +97,23 @@ export const translations = {
       greeting: "Hai, Saya",
       name: "Salman",
       role: "Fullstack Engineer",
+      roles: [
+        "Fullstack Engineer",
+        "Spesialis Frontend",
+        "Expert React & Next.js",
+        "Developer Web Enterprise",
+      ],
+      available: "Tersedia untuk bekerja",
       tagline:
         "Spesialis dalam Pengembangan Web Frontend dengan pengalaman luas membangun aplikasi web skala enterprise yang skalabel.",
       cta_work: "Lihat Karya Saya",
       cta_contact: "Hubungi Saya",
+      trustedBy: "Dipercaya oleh tim di",
+      stats: {
+        years: "Tahun Pengalaman",
+        projects: "Proyek",
+        clients: "Klien",
+      },
     },
     about: {
       title: "Tentang Saya",

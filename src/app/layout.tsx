@@ -5,6 +5,8 @@ import { ThemeProvider } from "@/providers/ThemeProvider";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { LenisProvider } from "@/providers/LenisProvider";
 import { CursorGlow } from "@/components/ui/CursorGlow";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { siteConfig } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -12,10 +14,12 @@ const inter = Inter({
   display: "swap",
 });
 
+const title = `${siteConfig.name} | ${siteConfig.role}`;
+
 export const metadata: Metadata = {
-  title: "Muhammad Salman Al Hafizh | Fullstack Engineer",
-  description:
-    "Software Engineer specializing in Frontend Web Development. Building scalable, enterprise-grade web applications with React.js and Next.js.",
+  metadataBase: new URL(siteConfig.url),
+  title,
+  description: siteConfig.description,
   keywords: [
     "Fullstack Engineer",
     "Frontend Developer",
@@ -25,14 +29,32 @@ export const metadata: Metadata = {
     "Software Engineer",
     "Muhammad Salman Al Hafizh",
   ],
-  authors: [{ name: "Muhammad Salman Al Hafizh" }],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Muhammad Salman Al Hafizh | Fullstack Engineer",
-    description:
-      "Software Engineer specializing in Frontend Web Development with 5+ years of experience.",
+    title,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
     type: "website",
     locale: "en_US",
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: siteConfig.description,
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  jobTitle: siteConfig.role,
+  url: siteConfig.url,
+  email: `mailto:${siteConfig.email}`,
+  sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
 };
 
 export default function RootLayout({
@@ -43,9 +65,20 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:border focus:border-(--accent) focus:bg-(--bg-card) focus:px-4 focus:py-2 focus:text-(--text-primary)"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <LanguageProvider>
             <LenisProvider>
+              <ScrollProgress />
               <CursorGlow />
               {children}
             </LenisProvider>
